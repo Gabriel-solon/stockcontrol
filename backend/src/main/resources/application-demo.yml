@@ -1,0 +1,8 @@
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/demo
+
+app:
+  admin:
+    email: ${ADMIN_EMAIL:admin@stockcontrol.example}
+    senha: ${ADMIN_SENHA:admin123}

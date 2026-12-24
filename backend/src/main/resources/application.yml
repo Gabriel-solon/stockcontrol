@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: stockcontrol
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/stockcontrol}
+    username: ${DB_USER:stockcontrol}
+    password: ${DB_PASSWORD:stockcontrol}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # quem altera o banco é o Flyway
+  mvc:
+    problemdetails:
+      enabled: true
+
+app:
+  fuso: America/Sao_Paulo
+  jwt:
+    # vazio: gera uma chave a cada inicialização (os logins caem quando a API reinicia)
+    segredo: ${JWT_SEGREDO:}
+    validade-horas: 8
+  admin:
+    nome: ${ADMIN_NOME:Administrador}
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_SENHA:}

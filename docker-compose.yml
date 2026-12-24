@@ -1,0 +1,42 @@
+services:
+  banco:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: stockcontrol
+      POSTGRES_USER: stockcontrol
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-stockcontrol}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockcontrol"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${PERFIL-demo}
+      DB_URL: jdbc:postgresql://banco:5432/stockcontrol
+      DB_USER: stockcontrol
+      DB_PASSWORD: ${DB_PASSWORD:-stockcontrol}
+      JWT_SEGREDO: ${JWT_SEGREDO:-}
+      ADMIN_NOME: ${ADMIN_NOME:-Administrador}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@stockcontrol.example}
+      ADMIN_SENHA: ${ADMIN_SENHA:-admin123}
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      banco:
+        condition: service_healthy
+
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - api
+
+volumes:
+  dados:
